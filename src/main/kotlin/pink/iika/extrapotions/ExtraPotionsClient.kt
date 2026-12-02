@@ -16,5 +16,6 @@ object ExtraPotionsClient: ClientModInitializer {
         HandledScreens.register(ModScreenHandlers.BREEZING_STAND_BLOCK_SCREEN_HANDLER_TYPE, ::BreezingStandScreen)
         ModScreenHandlers.registerModScreenHandlers()
         BlockRenderLayerMap.putBlock(ModBlocks.BREEZING_STAND!!, BlockRenderLayer.CUTOUT)
+        BlockRenderLayerMap.putBlock(ModBlocks.WARPED_WART!!, BlockRenderLayer.CUTOUT)
     }
 }

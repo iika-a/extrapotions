@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents
 import net.minecraft.block.AbstractBlock
 import net.minecraft.block.Block
+import net.minecraft.block.MapColor
+import net.minecraft.block.piston.PistonBehavior
 import net.minecraft.item.BlockItem
 import net.minecraft.item.Item
 import net.minecraft.item.ItemGroups
@@ -30,9 +32,37 @@ object ModBlocks {
         )
     )
 
-    private fun registerBlock(name: String, block: Block?): Block? {
-        registerBlockItem(name, block)
-        return Registry.register<Block?, Block?>(Registries.BLOCK, Identifier.of(ExtraPotions.MOD_ID, name), block)
+    @JvmStatic
+    val WARPED_WART: Block? = registerBlock(
+        "warped_wart", WarpedWartBlock(
+            AbstractBlock.Settings.create()
+                .registryKey(
+                    RegistryKey.of(
+                        RegistryKeys.BLOCK,
+                        Identifier.of(ExtraPotions.MOD_ID, "warped_wart")
+                    )
+                )
+                .mapColor(MapColor.BRIGHT_TEAL)
+                .noCollision()
+                .ticksRandomly()
+                .sounds(BlockSoundGroup.NETHER_WART)
+                .pistonBehavior(PistonBehavior.DESTROY)
+        ),
+        registerItem = false
+    )
+
+    private fun registerBlock(
+        name: String,
+        block: Block?,
+        registerItem: Boolean = true
+    ): Block? {
+        if (registerItem) registerBlockItem(name, block)
+
+        return Registry.register<Block?, Block?>(
+            Registries.BLOCK,
+            Identifier.of(ExtraPotions.MOD_ID, name),
+            block
+        )
     }
 
     private fun registerBlockItem(name: String, block: Block?) {
